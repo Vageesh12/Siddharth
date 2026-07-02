@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Mental Health Apps — Comparative Analysis Report</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --slate: #2E3F6B;
+            --ink: #1A2340;
+            --gold: #D4900A;
+            --gold-lt: #FFF4DC;
+            --coral: #D94F4F;
+            --coral-lt: #FFF0EE;
+            --sage: #3A9B7A;
+            --sage-lt: #E8F7F2;
+            --sky: #4A9FD4;
+            --sky-lt: #EAF5FC;
+            --lilac: #7B6FBE;
+            --lilac-lt: #F0EEFF;
+            --bg: #F7F8FC;
+            --surface: #FFFFFF;
+            --border: #E2E6F0;
+            --muted: #6B7490;
+            --text: #1A2340;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'DM Serif Display', serif;
+            letter-spacing: -0.01em;
+        }
+
+        h4,
+        h5,
+        .label {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* HERO */
+        .hero {
+            background: var(--ink);
+            padding: 60px 48px 52px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-mesh {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 85% 20%, rgba(74, 159, 212, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(217, 79, 79, 0.10) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 50% at 50% 110%, rgba(123, 111, 190, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            color: #fff;
+            line-height: 1.1;
+            max-width: 760px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: #7EB8D8;
+        }
+
+        .hero-sub {
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 580px;
+            font-size: 14.5px;
+            margin-bottom: 44px;
+            line-height: 1.75;
+        }
+
+        .hero-kpis {
+            display: flex;
+            gap: 0;
+            flex-wrap: wrap;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 760px;
+        }
+
+        .kpi {
+            flex: 1;
+            min-width: 120px;
+            padding: 18px 22px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .kpi:last-child {
+            border-right: none;
+        }
+
+        .kpi-n {
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .kpi-n span {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .kpi-l {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.4;
+        }
+
+        /* LAYOUT */
+        .wrap {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .section {
+            padding: 52px 0;
+        }
+
+        .section+.section {
+            border-top: 1px solid var(--border);
+        }
+
+        .sec-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .sec-title {
+            font-size: 28px;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .sec-desc {
+            color: var(--muted);
+            font-size: 13.5px;
+            max-width: 640px;
+            margin-bottom: 28px;
+        }
+
+        /* SOURCE CHIPS */
+        .src-chip {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.04em;
+            font-weight: 500;
+        }
+
+        .src-garrido {
+            background: #EEF0FD;
+            color: #4A4AC4;
+        }
+
+        .src-bear {
+            background: #FFF0EE;
+            color: #C43A3A;
+        }
+
+        .src-swati {
+            background: #E8F7F2;
+            color: #246B55;
+        }
+
+        .src-mehrotra {
+            background: #FFF4DC;
+            color: #9A6800;
+        }
+
+        .src-verywell {
+            background: #F0EEFF;
+            color: #5A4AB0;
+        }
+
+        .src-bradley {
+            background: #EAF5FC;
+            color: #2E7AAD;
+        }
+
+        .src-linardon {
+            background: #FFF8EE;
+            color: #B06000;
+        }
+
+        .src-shah {
+            background: #F5F0FF;
+            color: #6A3ABE;
+        }
+
+        /* ── FEATURE MATRIX ── */
+        .matrix-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .matrix {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 860px;
+            font-size: 12.5px;
+        }
+
+        .matrix thead th {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 10px 12px;
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+            background: var(--bg);
+        }
+
+        .matrix thead th:first-child {
+            text-align: left;
+            min-width: 140px;
+        }
+
+        .matrix thead th:nth-child(2) {
+            text-align: left;
+        }
+
+        .matrix tbody tr:hover td {
+            background: rgba(46, 63, 107, 0.03);
+        }
+
+        .matrix td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+            background: var(--surface);
+            vertical-align: middle;
+        }
+
+        .matrix td:first-child {
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--ink);
+        }
+
+        .matrix td:nth-child(2) {
+            text-align: left;
+        }
+
+        /* Group headers */
+        .group-row td {
+            padding: 8px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-bottom: none;
+        }
+
+        .group-adult td {
+            background: #EAF5FC;
+            color: #2E6E9E;
+        }
+
+        .group-teen td {
+            background: #F0EEFF;
+            color: #5A4AB0;
+        }
+
+        .group-kids td {
+            background: #E8F7F2;
+            color: #246B55;
+        }
+
+        /* Dot indicators */
+        .dot-full {
+            color: #3A9B7A;
+            font-size: 16px;
+        }
+
+        .dot-part {
+            color: #D4900A;
+            font-size: 16px;
+        }
+
+        .dot-none {
+            color: #D1D5E0;
+            font-size: 16px;
+        }
+
+        .cost-free {
+            color: #3A9B7A;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .cost-frem {
+            color: #D4900A;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .cost-paid {
+            color: #D94F4F;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .evid-strong {
+            background: #E8F7F2;
+            color: #246B55;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-weight: 600;
+            font-size: 10px;
+        }
+
+        .evid-mod {
+            background: #FFF4DC;
+            color: #9A6800;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-weight: 600;
+            font-size: 10px;
+        }
+
+        .evid-weak {
+            background: #FFF0EE;
+            color: #C43A3A;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-weight: 600;
+            font-size: 10px;
+        }
+
+        /* LEGEND */
+        .legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--muted);
+            align-items: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* COMMON FEATURES */
+        .commons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .commons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .common-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .common-card-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .common-card-body h4 {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .common-card-body p {
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .common-card-sources {
+            margin-top: 8px;
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        /* SPEC MAP */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .spec-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .spec-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .spec-card {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .spec-card-header {
+            padding: 14px 16px 10px;
+            font-weight: 700;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spec-card-header .app-icon {
+            font-size: 18px;
+        }
+
+        .spec-card-body {
+            background: var(--surface);
+            padding: 12px 16px 14px;
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .spec-card-body strong {
+            color: var(--ink);
+            display: block;
+            margin-bottom: 3px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .card-adult {
+            background: #EAF5FC;
+            color: #1E5A85;
+        }
+
+        .card-teen {
+            background: #F0EEFF;
+            color: #4A3899;
+        }
+
+        .card-kids {
+            background: #E8F7F2;
+            color: #1E6648;
+        }
+
+        /* GAPS */
+        .gaps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .gap-row {
+            display: grid;
+            grid-template-columns: 28px 1fr auto;
+            gap: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 20px;
+            align-items: start;
+        }
+
+        .gap-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            color: var(--border);
+            line-height: 1;
+            padding-top: 2px;
+        }
+
+        .gap-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .gap-content p {
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .gap-apps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .gap-app-tag {
+            font-size: 10.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--bg);
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .gap-severity {
+            text-align: right;
+            white-space: nowrap;
+            padding-top: 2px;
+        }
+
+        .sev-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .sev-crit {
+            color: var(--coral);
+        }
+
+        .sev-high {
+            color: var(--gold);
+        }
+
+        .sev-mod {
+            color: var(--sky);
+        }
+
+        .sev-bar {
+            width: 72px;
+            height: 5px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-left: auto;
+        }
+
+        .sev-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .fill-crit {
+            background: var(--coral);
+            width: 95%;
+        }
+
+        .fill-high {
+            background: var(--gold);
+        }
+
+        .fill-mod {
+            background: var(--sky);
+        }
+
+        /* INDIA SECTION */
+        .india-hero {
+            background: linear-gradient(135deg, #1A2340 0%, #2E3F6B 100%);
+            border-radius: 16px;
+            padding: 40px 44px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .india-hero::before {
+            content: '🇮🇳';
+            position: absolute;
+            right: 44px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 80px;
+            opacity: 0.08;
+        }
+
+        .india-hero .ih-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #7EB8D8;
+            margin-bottom: 12px;
+        }
+
+        .india-hero h3 {
+            font-size: 22px;
+            color: white;
+            margin-bottom: 14px;
+            max-width: 600px;
+        }
+
+        .india-hero p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 13.5px;
+            line-height: 1.75;
+            max-width: 640px;
+        }
+
+        .india-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 720px) {
+            .india-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .india-stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 16px;
+            text-align: center;
+        }
+
+        .india-stat .isn {
+            font-family: 'DM Serif Display', serif;
+            font-size: 30px;
+            color: var(--coral);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .india-stat .isl {
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .india-stat .iss {
+            font-size: 10px;
+            color: var(--border);
+            font-style: italic;
+            margin-top: 4px;
+            color: #999;
+        }
+
+        .readiness-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .readiness-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .readiness-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .r-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+
+        .r-card .r-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .r-score {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 8px;
+        }
+
+        .r-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+
+        .r-dot.on {
+            background: var(--sage);
+        }
+
+        .r-dot.off {
+            background: var(--border);
+        }
+
+        .r-why {
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* NOVEL SECTION */
+        .novel-box {
+            background: var(--surface);
+            border: 2px solid var(--slate);
+            border-radius: 14px;
+            padding: 36px 40px;
+        }
+
+        .novel-box .nb-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 12px;
+        }
+
+        .novel-box h3 {
+            font-size: 22px;
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .novel-box p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 12px;
+        }
+
+        .novel-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .novel-chip {
+            background: var(--ink);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .novel-chip span {
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0 6px;
+        }
+
+        /* EVIDENCE SCORECARD */
+        .evid-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+
+        .evid-table th {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 9px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            background: var(--bg);
+        }
+
+        .evid-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+            vertical-align: top;
+            color: var(--muted);
+        }
+
+        .evid-table td:first-child {
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 13px;
+        }
+
+        .evid-table tr:hover td {
+            background: var(--bg);
+        }
+
+        /* RECOMMENDATION */
+        .rec-final {
+            background: var(--ink);
+            border-radius: 16px;
+            padding: 44px 48px;
+            color: white;
+        }
+
+        .rec-final .rf-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(126, 184, 216, 0.9);
+            margin-bottom: 14px;
+        }
+
+        .rec-final h3 {
+            font-size: 24px;
+            color: white;
+            margin-bottom: 18px;
+            max-width: 700px;
+        }
+
+        .rec-final p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 13.5px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-bottom: 14px;
+        }
+
+        .next-steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 640px) {
+            .next-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ns-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+
+        .ns-card .ns-t {
+            font-weight: 600;
+            font-size: 13px;
+            color: white;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ns-card .ns-t .ns-icon {
+            font-size: 15px;
+        }
+
+        .ns-card p {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--ink);
+            padding: 22px 48px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            color: rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.06em;
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+
+        /* TOOLTIP for col headers */
+        abbr {
+            text-decoration: none;
+            cursor: help;
+            border-bottom: 1px dotted var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-mesh"></div>
+        <div class="hero-inner">
+            <div class="eyebrow">Comparative Analysis · 15 Mental Health Apps · June 2026</div>
+            <h1>The <em>15 apps</em> behind the blog post: what the evidence actually reveals</h1>
+            <p class="hero-sub">A cross-source analysis applying academic frameworks from 8 research papers to the
+                Bradley University app pool — covering features, specializations, gaps, and international readiness.</p>
+            <div class="hero-kpis">
+                <div class="kpi">
+                    <div class="kpi-n">15</div>
+                    <div class="kpi-l">Apps analyzed</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-n">8</div>
+                    <div class="kpi-l">Research sources applied</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-n">10</div>
+                    <div class="kpi-l">Features tracked per app</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-n">2<span>/15</span></div>
+                    <div class="kpi-l">Apps with strong evidence</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-n">0<span>/15</span></div>
+                    <div class="kpi-l">Apps adapted for India</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURE MATRIX -->
+    <div class="wrap">
+        <div class="section">
+            <div class="sec-label">Core Analysis</div>
+            <h2 class="sec-title">Feature Matrix — All 15 Apps</h2>
+            <p class="sec-desc">Every app scored across 10 evidence-informed dimensions. Derived from the Bradley
+                University blog, Verywell Mind testing (23 testers, 29 apps), Garrido 2019 (direct app testing), and
+                academic review frameworks.</p>
+
+            <div class="legend">
+                <div class="legend-item"><span class="dot-full">●</span> Present</div>
+                <div class="legend-item"><span class="dot-part">◑</span> Partial / Limited</div>
+                <div class="legend-item"><span class="dot-none">○</span> Absent</div>
+                <div style="margin-left:auto; display:flex; gap:10px; flex-wrap:wrap;">
+                    <span class="evid-strong">Strong</span>
+                    <span class="evid-mod">Moderate</span>
+                    <span class="evid-weak">Weak</span>
+                    <span style="font-size:11px; color:var(--muted); align-self:center;">= Evidence base</span>
+                </div>
+            </div>
+
+            <div class="matrix-wrap">
+                <table class="matrix">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left">App</th>
+                            <th style="text-align:left">Core Focus</th>
+                            <th><abbr title="CBT or evidence-based therapeutic framework">CBT</abbr></th>
+                            <th><abbr title="Mood/symptom tracking feature">Mood Track</abbr></th>
+                            <th><abbr title="Journaling or diary feature">Journal</abbr></th>
+                            <th><abbr title="Peer community or social support">Community</abbr></th>
+                            <th><abbr title="Integration with professional care or clinicians">Pro Link</abbr></th>
+                            <th><abbr title="Crisis resources or safety planning">Crisis</abbr></th>
+                            <th><abbr title="User-customizable content or interface">Personal.</abbr></th>
+                            <th><abbr title="Culturally adapted for a specific demographic">Cultural</abbr></th>
+                            <th>Evidence</th>
+                            <th>Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ADULTS -->
+                        <tr class="group-row group-adult">
+                            <td colspan="12">● Adults &amp; General Users</td>
+                        </tr>
+                        <tr>
+                            <td>Calm</td>
+                            <td>Meditation &amp; Sleep</td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-strong">Strong</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <tr>
+                            <td>Moodfit</td>
+                            <td>CBT + Mood Tracking</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-mod">Moderate</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <tr>
+                            <td>DBT Coach</td>
+                            <td>DBT Skills</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-mod">Moderate</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <tr>
+                            <td>PTSD Coach</td>
+                            <td>PTSD Management</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="evid-strong">Strong</span></td>
+                            <td><span class="cost-free">Free</span></td>
+                        </tr>
+                        <tr>
+                            <td>Shine</td>
+                            <td>BIPOC Mental Health</td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="evid-weak">Weak</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <!-- TEENS -->
+                        <tr class="group-row group-teen">
+                            <td colspan="12">◆ Teens (13–18)</td>
+                        </tr>
+                        <tr>
+                            <td>Sanvello</td>
+                            <td>CBT + Peer Support</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="evid-mod">Moderate</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <tr>
+                            <td>Calm Harm</td>
+                            <td>Self-Harm Urge Mgmt</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-mod">Moderate</span></td>
+                            <td><span class="cost-free">Free</span></td>
+                        </tr>
+                        <tr>
+                            <td>MeeToo</td>
+                            <td>Moderated Peer Community</td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-weak">Weak</span></td>
+                            <td><span class="cost-free">Free</span></td>
+                        </tr>
+                        <tr>
+                            <td>Feeling Good Teens</td>
+                            <td>Confidence &amp; Resilience</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-weak">Weak</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <tr>
+                            <td>MindShift</td>
+                            <td>CBT for Anxiety</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-mod">Moderate</span></td>
+                            <td><span class="cost-free">Free</span></td>
+                        </tr>
+                        <!-- KIDS -->
+                        <tr class="group-row group-kids">
+                            <td colspan="12">▲ Children (under 13)</td>
+                        </tr>
+                        <tr>
+                            <td>Breathe Think Do!</td>
+                            <td>Emotional Regulation</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-strong">Strong</span></td>
+                            <td><span class="cost-free">Free</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cosmic Kids</td>
+                            <td>Mindfulness &amp; Yoga</td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-weak">Weak</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <tr>
+                            <td>Mind Moose</td>
+                            <td>Mental Health Education</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-mod">Moderate</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <tr>
+                            <td>eQuoo</td>
+                            <td>Game-Based Emotional Health</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-part">◑</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-mod">Moderate</span></td>
+                            <td><span class="cost-frem">Freemium</span></td>
+                        </tr>
+                        <tr>
+                            <td>Positive Penguins</td>
+                            <td>Anxiety &amp; Feelings</td>
+                            <td><span class="dot-full">●</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="dot-none">○</span></td>
+                            <td><span class="evid-weak">Weak</span></td>
+                            <td><span class="cost-free">Free</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size:11px; color:var(--muted); margin-top:10px;">Sources: Bradley University blog (app
+                descriptions) · Garrido et al. 2019 (MindShift direct testing) · Verywell Mind 2025 (Calm expert review)
+                · Mehrotra et al. 2025 (MARS framework guidance)</p>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- WHAT THEY HAVE IN COMMON -->
+    <div class="wrap">
+        <div class="section">
+            <div class="sec-label">Prompt 1 — Consensus Map</div>
+            <h2 class="sec-title">What All 15 Share</h2>
+            <p class="sec-desc">Features that appear across nearly every app regardless of age group or specialization.
+                These are not differentiators — they are the expected baseline.</p>
+
+            <div class="commons-grid">
+
+                <div class="common-card">
+                    <div class="common-card-icon">🧠</div>
+                    <div class="common-card-body">
+                        <h4>CBT as the Dominant Framework (12/15 apps)</h4>
+                        <p>Cognitive and behavioral techniques underpin almost every app — even children's apps like
+                            Positive Penguins use CBT-adapted thinking tools. Cosmic Kids, MeeToo, and Shine are the
+                            only exceptions, and all three are weaker on evidence as a result.</p>
+                        <div class="common-card-sources">
+                            <span class="src-chip src-shah">Shahsavar 2025</span>
+                            <span class="src-chip src-bradley">Bradley Blog</span>
+                            <span class="src-chip src-garrido">Garrido 2019</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="common-card">
+                    <div class="common-card-icon">📱</div>
+                    <div class="common-card-body">
+                        <h4>Standalone, Self-Guided Design (14/15 apps)</h4>
+                        <p>Only DBT Coach and Sanvello offer meaningful professional integration. The rest operate as
+                            independent self-help tools with no clinician oversight. Research consistently shows this
+                            limits effectiveness — nurse/therapist-supported apps outperform standalone ones.</p>
+                        <div class="common-card-sources">
+                            <span class="src-chip src-swati">Swati 2025</span>
+                            <span class="src-chip src-bear">Bear 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="common-card">
+                    <div class="common-card-icon">🎯</div>
+                    <div class="common-card-body">
+                        <h4>Mild-to-Moderate Conditions Only</h4>
+                        <p>Every app targets the mild-to-moderate end of the mental health spectrum. Severe mental
+                            illness, psychosis, and complex trauma are not addressed by any of the 15 — except PTSD
+                            Coach, which serves trauma survivors but not acute clinical presentations.</p>
+                        <div class="common-card-sources">
+                            <span class="src-chip src-bradley">Bradley Blog</span>
+                            <span class="src-chip src-swati">Swati 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="common-card">
+                    <div class="common-card-icon">💸</div>
+                    <div class="common-card-body">
+                        <h4>Free or Freemium Entry (15/15)</h4>
+                        <p>All 15 apps are free to download. However, most lock meaningful features behind paid tiers.
+                            Young users in Garrido 2019 resisted paying for mental health apps, and the research on LMIC
+                            users confirms cost remains a systemic barrier.</p>
+                        <div class="common-card-sources">
+                            <span class="src-chip src-garrido">Garrido 2019</span>
+                            <span class="src-chip src-mehrotra">Mehrotra 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="common-card">
+                    <div class="common-card-icon">🌍</div>
+                    <div class="common-card-body">
+                        <h4>Western-Centric Development (15/15)</h4>
+                        <p>All 15 apps originate from the US, UK, or Australia. None are developed in or explicitly
+                            adapted for Asian, African, or LMIC contexts. This is particularly stark given that India's
+                            treatment gap for depression is 85.2% and its digital mental health market is growing at 28%
+                            annually.</p>
+                        <div class="common-card-sources">
+                            <span class="src-chip src-mehrotra">Mehrotra 2025</span>
+                            <span class="src-chip src-bear">Bear 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="common-card">
+                    <div class="common-card-icon">📊</div>
+                    <div class="common-card-body">
+                        <h4>Age-Segmented Rather Than Need-Segmented</h4>
+                        <p>The Bradley blog organizes these 15 apps by age (adult/teen/kid) rather than by condition,
+                            severity, or user background. This reflects a market logic — not a clinical one. Only PTSD
+                            Coach, Calm Harm, and Shine break the pattern by targeting specific conditions or
+                            demographics.</p>
+                        <div class="common-card-sources">
+                            <span class="src-chip src-bradley">Bradley Blog</span>
+                            <span class="src-chip src-mehrotra">Mehrotra 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- SPECIALIZATION MAP -->
+    <div class="wrap">
+        <div class="section">
+            <div class="sec-label">Prompt 3 — Specialization</div>
+            <h2 class="sec-title">What Each App Does Uniquely</h2>
+            <p class="sec-desc">Where each app breaks from the shared baseline. This is the "one thing" each app is
+                built around — and where its value proposition lives.</p>
+
+            <div class="spec-grid">
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-adult"><span class="app-icon">🌙</span> Calm</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Sleep + soundscape design — the only app in
+                        this pool that treats sleep as a first-class mental health intervention. Partnered with
+                        corporations. Tested by Verywell Mind: highest marks for audio quality and consistency.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-adult"><span class="app-icon">📈</span> Moodfit</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Most data-rich of the adult apps — mood
+                        reports, pattern tracking, goal-setting, and CBT combined. The closest thing in this pool to a
+                        personal mental health dashboard for self-aware adult users.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-adult"><span class="app-icon">🧩</span> DBT Coach</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Only app in the pool built on DBT (not just
+                        CBT). Specifically designed as a <em>supplement</em> to therapy rather than a replacement — the
+                        only adult app with explicit professional communication channels built in.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-adult"><span class="app-icon">🎖️</span> PTSD Coach</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Government-developed (VA + DoD), free, and
+                        the most evidence-backed app in the pool. Only app explicitly built for trauma survivors. Gold
+                        standard for public-sector mental health app development.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-adult"><span class="app-icon">✊</span> Shine</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>The <em>only</em> culturally adapted app in
+                        the entire pool. BIPOC-exclusive expert team. Addresses the cultural specificity gap flagged by
+                        Bear 2024 and Bhatia 2025 — but only for one demographic, and only in English.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-teen"><span class="app-icon">💬</span> Sanvello</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>The most feature-complete teen app. Covers
+                        CBT, peer support (including LGBTQ+ and eating disorder threads), coaching, and optional therapy
+                        — unusual breadth for a teen-focused app. Highest personalization score in the teen group.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-teen"><span class="app-icon">🛑</span> Calm Harm</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>The only app in the pool that directly
+                        addresses self-harm urges. Fills a specific acute-moment gap that broader CBT apps ignore. High
+                        personalization — users choose their technique type (comfort, release, distraction).</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-teen"><span class="app-icon">🤝</span> MeeToo</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Peer-only, no CBT content, but
+                        <em>moderated</em> by trained counselors — making it the only app that attempts to solve the
+                        toxic social forum problem flagged in Garrido 2019. Anonymous posting with active professional
+                        oversight.
+                    </div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-teen"><span class="app-icon">🎧</span> Feeling Good Teens</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Audio-first format — short daily programs
+                        users listen to rather than read. Directly addresses the "too much text" complaint from Garrido
+                        2019 focus groups. Weakest evidence base in the teen group.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-teen"><span class="app-icon">😤</span> MindShift</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Anxiety-specific focus with "comfort zone
+                        expansion" tools — directly tested in Garrido 2019. Praised for design but criticized for
+                        information overload and directive tone without practical guidance for next steps.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-kids"><span class="app-icon">🎈</span> Breathe Think Do!</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Sesame Street branding — highest brand
+                        trust and strongest evidence base in the kids group. Age-appropriate language for 3–8 year olds
+                        that no other app in this pool attempts. Parent co-use implied but not built in.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-kids"><span class="app-icon">🧘</span> Cosmic Kids</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Only kids app using animated video content
+                        (streamable to TV). Non-CBT approach — yoga and movement as mental wellness tools. Lowest
+                        evidence base in the pool but potentially high engagement due to format.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-kids"><span class="app-icon">🦌</span> Mind Moose</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Mental health literacy focus — teaches
+                        children <em>how their brain works</em>, not just coping strategies. "Moose missions"
+                        gamification with badges. One of the few apps targeting healthy self-esteem and body image
+                        specifically in children.</div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-kids"><span class="app-icon">🎮</span> eQuoo</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>The most gamified app in the pool — full
+                        quest system, avatar, psychological skill "gems," and certifications. Directly addresses the
+                        game-based engagement opportunity Garrido 2019 flagged. Best personalization among kids apps.
+                    </div>
+                </div>
+
+                <div class="spec-card">
+                    <div class="spec-card-header card-kids"><span class="app-icon">🐧</span> Positive Penguins</div>
+                    <div class="spec-card-body"><strong>Unique Angle</strong>Character-led CBT for children — four
+                        penguin characters each embody a distinct cognitive strategy. Simplest design in the pool.
+                        Weakest evidence but clearest pedagogical structure: each character teaches one CBT technique.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- GAP ANALYSIS -->
+    <div class="wrap">
+        <div class="section">
+            <div class="sec-label">Prompts 3, 4, 5 — Gap Analysis</div>
+            <h2 class="sec-title">What's Missing Across All 15</h2>
+            <p class="sec-desc">Gaps identified by applying academic research frameworks directly to the 15 apps.
+                Severity rated by how many independent sources flag each gap and how many apps fail to address it.</p>
+
+            <div class="gaps-list">
+
+                <div class="gap-row">
+                    <div class="gap-num">1</div>
+                    <div class="gap-content">
+                        <h4>No Crisis Intervention for 12 of 15 Apps</h4>
+                        <p>Only PTSD Coach, MeeToo, and Calm Harm offer any meaningful crisis support. The remaining 12
+                            — including all 5 kids' apps — have no crisis pathways, safety planning, or emergency
+                            referrals. Linardon 2024 found that adverse events (including deterioration) occur in 6.7%
+                            of app users, yet these apps have no safety nets.</p>
+                        <div class="gap-apps">
+                            <span class="gap-app-tag">Calm</span><span class="gap-app-tag">Moodfit</span><span
+                                class="gap-app-tag">Feeling Good Teens</span><span
+                                class="gap-app-tag">MindShift</span><span class="gap-app-tag">Cosmic Kids</span><span
+                                class="gap-app-tag">Mind Moose</span><span class="gap-app-tag">eQuoo</span><span
+                                class="gap-app-tag">Positive Penguins</span><span class="gap-app-tag">+ 4 more</span>
+                        </div>
+                    </div>
+                    <div class="gap-severity">
+                        <span class="sev-label sev-crit">Critical</span>
+                        <div class="sev-bar">
+                            <div class="sev-fill fill-crit" style="width:90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-row">
+                    <div class="gap-num">2</div>
+                    <div class="gap-content">
+                        <h4>Only 1 App is Culturally Adapted (Shine — BIPOC Only)</h4>
+                        <p>14 of 15 apps are culturally neutral, which in practice means they reflect Western,
+                            English-speaking, middle-class assumptions. Bear 2024's central finding was that
+                            marginalized groups are excluded from both app research and app design. LGBTQ+ youth,
+                            refugee populations, neurodivergent users, and non-English speakers are served by zero apps
+                            in this pool.</p>
+                        <div class="gap-apps">
+                            <span class="gap-app-tag">All except Shine</span>
+                        </div>
+                    </div>
+                    <div class="gap-severity">
+                        <span class="sev-label sev-crit">Critical</span>
+                        <div class="sev-bar">
+                            <div class="sev-fill fill-crit" style="width:95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-row">
+                    <div class="gap-num">3</div>
+                    <div class="gap-content">
+                        <h4>Professional Integration in Only 3 Apps — and Weakly Done</h4>
+                        <p>DBT Coach, Sanvello, and MeeToo offer some form of professional link — but even these are
+                            limited. Swati 2025 found nurse-supported apps produce significantly better outcomes than
+                            standalone ones. Only DBT Coach explicitly positions itself as a therapy supplement rather
+                            than a replacement. The remaining 12 apps run entirely without clinical oversight.</p>
+                        <div class="gap-apps">
+                            <span class="gap-app-tag">Calm</span><span class="gap-app-tag">Moodfit</span><span
+                                class="gap-app-tag">Shine</span><span class="gap-app-tag">Feeling Good Teens</span><span
+                                class="gap-app-tag">MindShift</span><span class="gap-app-tag">All 5 kids apps</span>
+                        </div>
+                    </div>
+                    <div class="gap-severity">
+                        <span class="sev-label sev-crit">Critical</span>
+                        <div class="sev-bar">
+                            <div class="sev-fill fill-crit" style="width:85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-row">
+                    <div class="gap-num">4</div>
+                    <div class="gap-content">
+                        <h4>5 Apps Have Weak or No Evidence Base</h4>
+                        <p>Cosmic Kids, Feeling Good Teens, MeeToo, Positive Penguins, and Shine have little to no
+                            published research supporting their effectiveness. Mehrotra 2025 found that only 2% of all
+                            mental health apps in app stores are backed by original research — this pool is slightly
+                            above that average, but still troubling given it comes from a university-endorsed list.</p>
+                        <div class="gap-apps">
+                            <span class="gap-app-tag">Cosmic Kids</span><span class="gap-app-tag">Feeling Good
+                                Teens</span><span class="gap-app-tag">MeeToo</span><span class="gap-app-tag">Positive
+                                Penguins</span><span class="gap-app-tag">Shine</span>
+                        </div>
+                    </div>
+                    <div class="gap-severity">
+                        <span class="sev-label sev-high">High</span>
+                        <div class="sev-bar">
+                            <div class="sev-fill fill-high" style="width:75%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-row">
+                    <div class="gap-num">5</div>
+                    <div class="gap-content">
+                        <h4>Zero Parent Integration in Children's Apps</h4>
+                        <p>All 5 kids' apps are designed for children to use independently or with passive adult
+                            presence. None include parent dashboards, progress-sharing, or co-use modes. Given that
+                            children under 13 cannot consent to mental health data collection independently, and that
+                            family context is central to child mental health outcomes, this is a significant structural
+                            gap.</p>
+                        <div class="gap-apps">
+                            <span class="gap-app-tag">Breathe Think Do!</span><span class="gap-app-tag">Cosmic
+                                Kids</span><span class="gap-app-tag">Mind Moose</span><span
+                                class="gap-app-tag">eQuoo</span><span class="gap-app-tag">Positive Penguins</span>
+                        </div>
+                    </div>
+                    <div class="gap-severity">
+                        <span class="sev-label sev-high">High</span>
+                        <div class="sev-bar">
+                            <div class="sev-fill fill-high" style="width:70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-row">
+                    <div class="gap-num">6</div>
+                    <div class="gap-content">
+                        <h4>No Non-CBT Approaches Beyond Mindfulness</h4>
+                        <p>12/15 apps use CBT. The other 3 (Calm, Cosmic Kids, MeeToo) use mindfulness or peer support.
+                            Zero apps in this pool use music therapy, art-based approaches, narrative therapy, or
+                            culturally embedded healing practices — despite Garrido 2019 showing young people's strong
+                            enthusiasm for non-CBT tools like Music eScape and Shahsavar 2025 confirming CBT dominance
+                            is a systemic limitation.</p>
+                        <div class="gap-apps">
+                            <span class="gap-app-tag">All 15 apps</span>
+                        </div>
+                    </div>
+                    <div class="gap-severity">
+                        <span class="sev-label sev-mod">Moderate</span>
+                        <div class="sev-bar">
+                            <div class="sev-fill fill-mod" style="width:60%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-row">
+                    <div class="gap-num">7</div>
+                    <div class="gap-content">
+                        <h4>No Low-Bandwidth or Offline-First Design</h4>
+                        <p>All 15 apps assume consistent internet access, cloud syncing, and mid-range device
+                            performance. This makes them inaccessible to rural users, LMIC populations, and anyone with
+                            data constraints — exactly the populations most underserved by traditional mental health
+                            services. Mehrotra 2025 specifically flags connectivity as a barrier for Indian users.</p>
+                        <div class="gap-apps">
+                            <span class="gap-app-tag">All 15 apps</span>
+                        </div>
+                    </div>
+                    <div class="gap-severity">
+                        <span class="sev-label sev-mod">Moderate</span>
+                        <div class="sev-bar">
+                            <div class="sev-fill fill-mod" style="width:55%"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- INDIA / INTERNATIONAL ANGLE -->
+    <div class="wrap">
+        <div class="section">
+            <div class="sec-label">My Addition — Prompt 13 + Mehrotra 2025</div>
+            <h2 class="sec-title">International Readiness: The India Lens</h2>
+            <p class="sec-desc">This section does not appear in the original prompts sequence. I've added it because
+                Mehrotra et al. 2025 (NIMHANS, India) provides a direct empirical basis for evaluating how relevant
+                these 15 apps are to the world's largest underserved digital mental health market — making it highly
+                compelling for international research applications.</p>
+
+            <div class="india-hero">
+                <div class="ih-label">India Context · Mehrotra et al. 2025 · NIMHANS</div>
+                <h3>India represents the largest documented gap between digital mental health supply and demand on Earth
+                    — and not one of these 15 apps was built for it.</h3>
+                <p>India's digital mental health market is growing at 28.16% annually, smartphone penetration reached
+                    71% in 2023, and there were 200,000 new mental health app users in a single year. Yet 69% of Indian
+                    smartphone users have never heard of any mental health app, and the treatment gap for depression
+                    stands at 85.2%. This pool of 15 Western apps is landing into a vacuum — and fitting none of it.</p>
+            </div>
+
+            <div class="india-stats">
+                <div class="india-stat">
+                    <div class="isn">85.2%</div>
+                    <div class="isl">Treatment gap for depression in India</div>
+                    <div class="iss">Mehrotra 2025 / National Mental Health Survey</div>
+                </div>
+                <div class="india-stat">
+                    <div class="isn">69%</div>
+                    <div class="isl">Indian smartphone users unaware of any mental health app</div>
+                    <div class="iss">Mehrotra 2025</div>
+                </div>
+                <div class="india-stat">
+                    <div class="isn">2%</div>
+                    <div class="isl">Of all mental health apps backed by original research</div>
+                    <div class="iss">Mehrotra 2025 citing Lau et al. 2020</div>
+                </div>
+                <div class="india-stat">
+                    <div class="isn">121</div>
+                    <div class="isl">Languages spoken in India — none served by these apps</div>
+                    <div class="iss">Census of India 2011</div>
+                </div>
+            </div>
+
+            <h3 style="font-size:18px; color:var(--ink); margin-bottom:14px;">India Readiness Score — Selected Apps</h3>
+            <p style="color:var(--muted); font-size:13px; margin-bottom:20px;">Scored out of 5 on: free access · offline
+                capability · language flexibility · cultural adaptation · crisis support. Higher = better fit for India
+                context.</p>
+
+            <div class="readiness-grid">
+
+                <div class="r-card">
+                    <div class="r-name">PTSD Coach</div>
+                    <div class="r-score">
+                        <div class="r-dot on"></div>
+                        <div class="r-dot on"></div>
+                        <div class="r-dot on"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                    </div>
+                    <div class="r-why">Best-scoring: government-free, has crisis support, partially culturally sensitive
+                        (veterans). Fails on language and offline mode.</div>
+                </div>
+
+                <div class="r-card">
+                    <div class="r-name">Calm Harm</div>
+                    <div class="r-score">
+                        <div class="r-dot on"></div>
+                        <div class="r-dot on"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                    </div>
+                    <div class="r-why">Free and addresses self-harm — relevant given India's youth suicide rate. No
+                        language support, no cultural adaptation, limited crisis pathway.</div>
+                </div>
+
+                <div class="r-card">
+                    <div class="r-name">MeeToo</div>
+                    <div class="r-score">
+                        <div class="r-dot on"></div>
+                        <div class="r-dot on"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                    </div>
+                    <div class="r-why">Free and has moderated crisis referral. But peer support relies on English text
+                        culture and Western social norms — potentially alienating in Indian context.</div>
+                </div>
+
+                <div class="r-card">
+                    <div class="r-name">Breathe Think Do!</div>
+                    <div class="r-score">
+                        <div class="r-dot on"></div>
+                        <div class="r-dot on"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                    </div>
+                    <div class="r-why">Free, simple, and visual-first — reduces literacy barriers. But Sesame Street
+                        branding is US-specific and the app is English-only.</div>
+                </div>
+
+                <div class="r-card">
+                    <div class="r-name">MindShift</div>
+                    <div class="r-score">
+                        <div class="r-dot on"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                    </div>
+                    <div class="r-why">Free but text-heavy — especially problematic where literacy varies. No crisis
+                        support, no cultural sensitivity. Garrido 2019 users already found it too directive.</div>
+                </div>
+
+                <div class="r-card">
+                    <div class="r-name">Calm / Headspace-type</div>
+                    <div class="r-score">
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                        <div class="r-dot off"></div>
+                    </div>
+                    <div class="r-why">Paid subscription, no offline mode, no local content, no crisis support.
+                        Essentially inaccessible and irrelevant for most Indian users.</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- NOVEL INTERSECTION -->
+    <div class="wrap">
+        <div class="section">
+            <div class="sec-label">Prompt 8 — Novel Intersection</div>
+            <h2 class="sec-title">The Gap No Single App Fills</h2>
+            <p class="sec-desc">After mapping all 15 apps against the research, three intersecting gaps emerge that no
+                individual app addresses — and no existing research has studied together. This is where a novel research
+                contribution lives.</p>
+
+            <div class="novel-box">
+                <div class="nb-label">Research Opportunity</div>
+                <h3>Culturally adapted, youth-focused mental health apps for non-Western, low-resource, multilingual
+                    users — with professional integration and crisis pathways</h3>
+                <p>Every element of this sentence is supported by a different source — but no study and no app has
+                    combined them. Shine addresses cultural specificity but only for BIPOC users in English. Sanvello
+                    addresses youth + professional integration but only for Western teens. PTSD Coach addresses evidence
+                    + crisis support but only for trauma and only in English. The Indian app market (Mehrotra 2025) is
+                    about to generate a systematic review of what exists for Indian users — and the preliminary answer
+                    is almost nothing.</p>
+                <p>This intersection is your research angle. It is novel because the existing literature documents each
+                    gap independently but never combines them. It is internationally compelling because India, Southeast
+                    Asia, and Sub-Saharan Africa represent the largest untapped populations for digital mental health —
+                    and virtually every funding body and fellowship panel in global health is currently prioritizing
+                    exactly this space.</p>
+                <div class="novel-chips">
+                    <div class="novel-chip">Youth mental health <span>+</span> Cultural adaptation</div>
+                    <div class="novel-chip">Digital apps <span>+</span> Non-Western context</div>
+                    <div class="novel-chip">Low-resource access <span>+</span> Evidence base</div>
+                    <div class="novel-chip">App design <span>+</span> Multilingual delivery</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- EVIDENCE QUALITY -->
+    <div class="wrap">
+        <div class="section">
+            <div class="sec-label">Prompt 6 — Evidence Hierarchy</div>
+            <h2 class="sec-title">Evidence Quality Scorecard</h2>
+            <p class="sec-desc">Which apps have the research behind them — and which are being recommended on the
+                strength of blog posts and user ratings alone.</p>
+
+            <table class="evid-table">
+                <thead>
+                    <tr>
+                        <th>App</th>
+                        <th>Evidence Level</th>
+                        <th>Basis</th>
+                        <th>Key Limitation</th>
+                        <th>Source</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>PTSD Coach</td>
+                        <td><span class="evid-strong">Strong</span></td>
+                        <td>US government-developed; multiple independent RCTs; formally evaluated by VA/DoD</td>
+                        <td>Specific to PTSD in veterans — limited generalizability to general youth mental health</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>Breathe Think Do!</td>
+                        <td><span class="evid-strong">Strong</span></td>
+                        <td>Sesame Workshop has published child development research; widely used in clinical settings
+                        </td>
+                        <td>Evidence is for the Sesame Street educational program broadly, not specifically the app
+                            format</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>Calm</td>
+                        <td><span class="evid-strong">Strong</span></td>
+                        <td>Multiple RCTs on mindfulness and meditation; Verywell Mind rigorous testing (23 testers, 1
+                            month)</td>
+                        <td>Evidence for meditation as a practice — not for Calm specifically as more effective than
+                            alternatives</td>
+                        <td><span class="src-chip src-verywell">Verywell 2025</span></td>
+                    </tr>
+                    <tr>
+                        <td>MindShift</td>
+                        <td><span class="evid-mod">Moderate</span></td>
+                        <td>CBT foundation is well-evidenced; directly tested by Garrido et al. 2019 in focus groups
+                        </td>
+                        <td>Garrido 2019 participants criticized information overload and directive tone; no RCT for the
+                            app itself</td>
+                        <td><span class="src-chip src-garrido">Garrido 2019</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sanvello</td>
+                        <td><span class="evid-mod">Moderate</span></td>
+                        <td>CBT and peer support elements each have independent evidence bases</td>
+                        <td>No published trial specifically on Sanvello; combination of features not validated together
+                        </td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>DBT Coach</td>
+                        <td><span class="evid-mod">Moderate</span></td>
+                        <td>DBT is among the best-evidenced therapies for BPD and self-harm; app is built on validated
+                            protocols</td>
+                        <td>DBT effectiveness comes from the full therapeutic relationship — app can only deliver skills
+                            training</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>Calm Harm</td>
+                        <td><span class="evid-mod">Moderate</span></td>
+                        <td>DBT-informed; widely recommended by clinicians; designed by clinical psychologist</td>
+                        <td>No independent RCT published; effectiveness data relies on self-report</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>Moodfit</td>
+                        <td><span class="evid-mod">Moderate</span></td>
+                        <td>CBT and mood tracking have established evidence; app design informed by behavioral health
+                            principles</td>
+                        <td>No app-specific trials; mood tracking utility varies by whether users act on insights</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>eQuoo</td>
+                        <td><span class="evid-mod">Moderate</span></td>
+                        <td>Game-based learning has growing evidence; psychological skills embedded in gameplay</td>
+                        <td>Garrido 2019 cautioned that gamified apps are primarily used by those already motivated to
+                            improve</td>
+                        <td><span class="src-chip src-garrido">Garrido 2019</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mind Moose</td>
+                        <td><span class="evid-mod">Moderate</span></td>
+                        <td>Described as "evidence-based" by developer; missions align with CBT behavioral activation
+                        </td>
+                        <td>Developer-reported evidence base; no independent published evaluation found</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>Shine</td>
+                        <td><span class="evid-weak">Weak</span></td>
+                        <td>Cultural specificity is theoretically sound; BIPOC counselors add credibility</td>
+                        <td>No clinical trials; effectiveness of cultural adaptation not independently measured</td>
+                        <td><span class="src-chip src-bear">Bear 2024</span></td>
+                    </tr>
+                    <tr>
+                        <td>MeeToo</td>
+                        <td><span class="evid-weak">Weak</span></td>
+                        <td>Moderation model is a positive safety design; peer support theory has evidence in offline
+                            settings</td>
+                        <td>Garrido 2019: unmoderated peer forums can cause harm. MeeToo's moderation effectiveness not
+                            independently evaluated</td>
+                        <td><span class="src-chip src-garrido">Garrido 2019</span></td>
+                    </tr>
+                    <tr>
+                        <td>Feeling Good Teens</td>
+                        <td><span class="evid-weak">Weak</span></td>
+                        <td>Audio format is novel and addresses the text-overload problem</td>
+                        <td>No published research on this specific app; format novelty ≠ clinical effectiveness</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>Cosmic Kids</td>
+                        <td><span class="evid-weak">Weak</span></td>
+                        <td>Yoga and movement have well-established well-being benefits for children</td>
+                        <td>No app-specific evidence; not a clinical intervention; pure well-being content</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                    <tr>
+                        <td>Positive Penguins</td>
+                        <td><span class="evid-weak">Weak</span></td>
+                        <td>CBT framework adapted for children is sound in theory</td>
+                        <td>No published trial; weakest evidence in the pool despite clear clinical ambition</td>
+                        <td><span class="src-chip src-bradley">Bradley Blog</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- RECOMMENDATION -->
+    <div class="wrap">
+        <div class="section">
+            <div class="rec-final">
+                <div class="rf-label">Final Assessment · What to Do Next</div>
+                <h3>This pool is a reasonable starting point — but it needs to be repositioned, not just expanded.</h3>
+                <p>The 15 Bradley apps give you coverage across age groups, solid representation of CBT-based
+                    approaches, and 2–3 genuinely distinctive tools (PTSD Coach, Calm Harm, Shine, MeeToo). But as a
+                    research foundation they have a fundamental weakness: they were selected by a US university blog for
+                    a US counseling audience. They reflect market visibility, not clinical diversity.</p>
+                <p>The most powerful move you can make — especially for international applications — is to reframe this
+                    pool not as "the apps to study" but as "the apps the Western literature recommends," then contrast
+                    them against what's actually needed in underserved global contexts. That contrast is your research
+                    contribution. The Mehrotra 2025 paper from NIMHANS gives you a direct empirical partner for this
+                    argument: India's systematic review of what exists vs. what the population needs.</p>
+
+                <div class="next-steps">
+                    <div class="ns-card">
+                        <div class="ns-t"><span class="ns-icon">🔍</span> Add 3–5 Non-Western Apps</div>
+                        <p>Search app stores in India, Southeast Asia, or Sub-Saharan Africa for locally developed
+                            mental health apps. Even if they have weak evidence, their existence (or absence) is data
+                            for your analysis.</p>
+                    </div>
+                    <div class="ns-card">
+                        <div class="ns-t"><span class="ns-icon">📋</span> Apply the MARS Scale</div>
+                        <p>Mehrotra 2025 uses the Mobile Application Rating Scale (MARS) — a standardized 19-item tool.
+                            Applying it to your 15 apps gives your analysis a defensible, internationally recognized
+                            methodology.</p>
+                    </div>
+                    <div class="ns-card">
+                        <div class="ns-t"><span class="ns-icon">📱</span> Run App Store Reviews</div>
+                        <p>Pull 20–30 recent 1-star and 5-star reviews for each of the 15 apps. This is your primary
+                            user-engagement data — the thing academic reviews consistently fail to capture adequately.
+                        </p>
+                    </div>
+                    <div class="ns-card">
+                        <div class="ns-t"><span class="ns-icon">🌏</span> Frame for India / Global South</div>
+                        <p>The Mehrotra 2025 paper (NIMHANS) is your anchor. Contact the authors — their systematic
+                            review of Indian apps is expected to complete April 2025. If it's published, cite it. If
+                            not, your work fills the same gap independently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Report compiled June 2026 · 15 apps · 8 sources applied · Bradley University blog · Garrido 2019 · Bear 2024 ·
+        Swati 2025 · Mehrotra 2025 · Verywell Mind 2025 · Linardon 2024 · Shahsavar 2025
+    </footer>
+
+</body>
+
+</html>
